@@ -15,7 +15,7 @@
     }
   },
   "dependencies": {
-    "@kaelteflow/shared": "workspace:*",
+    "@kaelteflow/shared": "1.0.0",
     "class-validator": "^0.15.1",
     "mongoose": "^9.7.4",
     "reflect-metadata": "^0.2.2",
