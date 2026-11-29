@@ -1,6 +1,6 @@
 {
   "name": "@kaelteflow/backend-sdk",
-  "version": "1.0.6-rc.3",
+  "version": "1.0.6-rc.4",
   "scripts": {
     "build": "tsc"
   },

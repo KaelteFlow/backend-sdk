@@ -21,6 +21,6 @@ export * from './interceptors/Audit';
 // ============================================================================
 // Schemas
 // ============================================================================
-export * as FileSchema from './schemas/FilesSchema';
+export { default as FileSchema } from './schemas/FilesSchema';
 export * from './schemas/GeoLocationSchema';
 export * from './schemas/PartSchema';
