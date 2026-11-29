@@ -4,10 +4,15 @@
     "module": "CommonJS",
     "moduleResolution": "node",
     "baseUrl": "./",
+    "rootDir": "./src",
     "outDir": "./dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
     "skipLibCheck": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "esModuleInterop": true
-  }
+  },
+  "include": ["src/**/*"]
 }
