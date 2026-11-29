@@ -6,7 +6,10 @@ export * from './definations/Modul';
 // ============================================================================
 // Dto
 // ============================================================================
+export * from './dto/definations/GeoLocation';
 export * from './dto/definations/Metadata';
+export * from './dto/definations/UserContact';
+
 export * from './dto/response/DefaultResponse';
 export * from './dto/response/SearchResponse';
 
