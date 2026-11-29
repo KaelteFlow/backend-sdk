@@ -1,6 +1,6 @@
 {
   "name": "@kaelteflow/backend-sdk",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "scripts": {
     "build": "tsc"
   },
@@ -22,9 +22,11 @@
     "class-validator": "^0.14.4",
     "mongoose": "^9.7.4",
     "reflect-metadata": "^0.2.2",
-    "routing-controllers": "^0.11.3"
+    "routing-controllers": "^0.11.3",
+    "class-transformer": "^0.5.1",
+    "class-validator-jsonschema": "^5.1.0"
   },
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "typescript": "^5.9.3"
   }
 }

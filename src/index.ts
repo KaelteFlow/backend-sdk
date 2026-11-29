@@ -4,6 +4,13 @@
 export * from './definations/Modul';
 
 // ============================================================================
+// Dto
+// ============================================================================
+export * from './dto/definations/Metadata';
+export * from './dto/response/DefaultResponse';
+export * from './dto/response/SearchResponse';
+
+// ============================================================================
 // Interceptors
 // ============================================================================
 export * from './interceptors/Audit';
