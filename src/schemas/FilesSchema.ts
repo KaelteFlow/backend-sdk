@@ -26,6 +26,20 @@ const schema = new Schema<IFileDocument>({
     preview: { type: String, required: false, trim: true },
     metadata: { type: Schema.Types.Mixed, required: false, default: {} },
     user: { type: Schema.Types.ObjectId, required: true },
+
+    // Purpose (temporary until attached), owner and access derived from the owner – see IFile in shared
+    purpose: { type: String, required: false },
+    attachedTo: {
+        type: new Schema({ kind: { type: String, required: true }, id: { type: String, required: true }, field: { type: String } }, { _id: false }),
+        required: false,
+    },
+    access: {
+        type: new Schema({ scope: { type: String, required: true }, context: { type: Schema.Types.Mixed, default: {} } }, { _id: false, minimize: false }),
+        required: false,
+    },
 }, { timestamps: true });
+
+// Cleanup of uploads that were never attached to their owner
+schema.index({ purpose: 1, "attachedTo.id": 1, createdAt: 1 }, { partialFilterExpression: { purpose: { $exists: true } } });
 
 export default model<IFileDocument>("files", schema);

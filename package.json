@@ -1,6 +1,6 @@
 {
   "name": "@kaelteflow/backend-sdk",
-  "version": "1.0.6-rc.4",
+  "version": "1.0.6-dev.2",
   "scripts": {
     "build": "tsc"
   },
@@ -18,7 +18,7 @@
     }
   },
   "dependencies": {
-    "@kaelteflow/shared": "1.0.0",
+    "@kaelteflow/shared": "1.0.1-dev.21",
     "class-validator": "^0.14.4",
     "mongoose": "^9.7.4",
     "reflect-metadata": "^0.2.2",
