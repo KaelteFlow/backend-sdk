@@ -1,4 +1,5 @@
 import {IScopeDefinition, ScopeName} from "@kaelteflow/shared";
+import type {IRealtimeChannel} from "../realtime/Realtime";
 
 /** Level of the default groups ("Standardgruppen"): own company (global), customer, object */
 export type DefaultRoleLevel = "company" | "customer" | "object";
@@ -14,10 +15,43 @@ export type DefaultRolePreset = "management" | "office" | "technician" | "accoun
  */
 export type ModuleDefaultRoleScopes = Partial<Record<DefaultRoleLevel, Partial<Record<DefaultRolePreset, ScopeName[]>>>>;
 
+export interface ICronjobContext {
+    date: Date;
+    triggeredAt: Date;
+    backend: IBackendContext;
+}
+
+export interface ICronJobOptions {
+    timezone?: string;          // default "Europe/Berlin"
+    noOverlap?: boolean;
+    executeTimeout?: number;    // ms
+    distributed?: boolean;
+    distributedLease?: number;  // ms
+    maxExecutions?: number;
+    maxRandomDelay?: number;    // ms
+}
+
+export interface ICronjobDefinition {
+    /** Unique within the module; the core prefixes it with the module id */
+    name: string;
+    description: string;
+    enabled?: boolean;          // default true
+    /** Cron expression (with optional seconds field), validated on load */
+    expression: string;
+    handler: (ctx: ICronjobContext) => any | Promise<any>;
+
+    options?: ICronJobOptions;
+}
+
 export interface IBackendModule {
     controllers?: any[];
     middlewares?: string[] | Function[];
     interceptors?: string[] | Function[];
+
+    cronjobs?: ICronjobDefinition[];
+
+    /** Realtime channels of the module, clients subscribe to `m/<module id>/<name>` */
+    channels?: IRealtimeChannel<any>[];
 
     /**
      * Permissions of the module. The core registers them when loading the module: they can then be granted in the

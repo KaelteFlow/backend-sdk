@@ -15,9 +15,16 @@ export interface KfPushMessage {
 }
 
 export interface KfPushResult {
-    /** `true` if the gateway queued the message (large target groups). */
+    /** `true` if the gateway queued the message (large target groups, delivered in the background). */
     queued: boolean;
+    /** devices the gateway sends to */
     targeted: number;
+    /** sent directly (small target groups): devices accepted by Firebase – not set when queued */
+    sent?: number;
+    /** sent directly: devices Firebase refused – not set when queued */
+    failed?: number;
+    /** sent directly: Firebase error reasons with counts, e.g. `{ UNREGISTERED: 1 }` */
+    errors?: Record<string, number>;
 }
 
 /**
